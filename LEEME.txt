@@ -1,0 +1,36 @@
+TRIVIA EN VIVO — para 20, 30 o más personas (necesita internet)
+
+Tú proyectas o lees la pregunta, todos responden desde su celular, gana más puntos quien responde bien y más rápido.
+
+PASO 1 — CREAR LA CONEXIÓN (Firebase, gratis, 5 minutos)
+1. Entra a console.firebase.google.com con tu cuenta de Google > "Crear un proyecto" > nombre: trivia-finca > desactiva Google Analytics > Crear.
+2. Menú izquierdo: Compilación > Realtime Database > "Crear base de datos" > elige la ubicación que te sugiere > "Comenzar en modo de prueba" > Habilitar.
+3. Rueda de configuración (arriba a la izquierda) > Configuración del proyecto > pestaña General > baja a "Tus apps" > botón web "</>" > ponle un apodo > Registrar app.
+4. Aparece un bloque con "const firebaseConfig = { ... }". Copia los valores de apiKey, authDomain, databaseURL, projectId y appId y pégalos en el archivo firebase-config.js, en lugar de PEGA_AQUI. Guarda.
+   (Si no aparece databaseURL, es porque creaste la base de datos después: crea la app web de nuevo o copia la dirección que aparece arriba en Realtime Database.)
+
+PASO 2 — SUBIR LA CARPETA A GITHUB PAGES
+En la terminal de Visual Studio Code, dentro de esta carpeta (trivia-finca), después de crear en github.com un repositorio PÚBLICO y VACÍO llamado trivia-finca:
+   git init
+   git add .
+   git commit -m "Trivia en vivo"
+   git branch -M main
+   git remote add origin https://github.com/DanielaBG77/trivia-finca.git
+   git push -u origin main
+Luego en GitHub: Settings > Pages > Source: Deploy from a branch > main > / (root) > Save. Espera 1 o 2 minutos.
+
+DIRECCIONES
+- Tú (anfitriona):  https://danielabg77.github.io/trivia-finca/anfitrion.html
+- Invitados:        https://danielabg77.github.io/trivia-finca/
+
+CÓMO SE JUEGA
+1. Abre la dirección del anfitrión. Aparece la dirección para los invitados; mándala por WhatsApp.
+2. Cada invitado la abre, escribe su nombre y espera. Verás cuántos hay conectados.
+3. Toca "Iniciar juego". Cada pregunta dura 15 segundos (se cambia en preguntas.js) y termina antes si todos responden.
+4. Se muestra la respuesta correcta y los 5 primeros. Toca "Siguiente pregunta". Al final salen los ganadores.
+
+TUS PREGUNTAS
+Abre preguntas.js y edita o agrega preguntas con el mismo formato. c es el número de la respuesta correcta: 0 = A, 1 = B, 2 = C, 3 = D.
+
+SEGURIDAD
+El modo de prueba de Firebase deja la base de datos abierta durante 30 días. Para un juego de un día está bien. Cuando termines, puedes borrar el proyecto en Configuración del proyecto > Eliminar proyecto.
