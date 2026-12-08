@@ -1,4 +1,6 @@
-// Edita aquí tus preguntas. t = pregunta, o = 4 opciones, c = número de la correcta (0=A, 1=B, 2=C, 3=D)
+// BANCO DE PREGUNTAS del modo "aleatorias". Puedes agregar más con el mismo formato.
+// t = pregunta, o = 4 opciones, c = número de la correcta (0=A, 1=B, 2=C, 3=D)
+// (Tus propias preguntas NO van aquí: se crean desde la pantalla "Administrar mis preguntas".)
 var DURACION = 15; // segundos para responder cada pregunta
 var PREGUNTAS = [
   { t: "¿Cuál es la capital de Colombia?", o: ["Medellín", "Bogotá", "Cali", "Barranquilla"], c: 1 },
@@ -10,5 +12,41 @@ var PREGUNTAS = [
   { t: "¿Cuál es el océano más grande del mundo?", o: ["Atlántico", "Índico", "Pacífico", "Ártico"], c: 2 },
   { t: "¿Quién pintó la Mona Lisa?", o: ["Picasso", "Leonardo da Vinci", "Van Gogh", "Botero"], c: 1 },
   { t: "¿Cuántos jugadores de cada equipo juegan en la cancha en un partido de fútbol?", o: ["9", "10", "11", "12"], c: 2 },
-  { t: "¿Cuántos días tiene un año bisiesto?", o: ["364", "365", "366", "367"], c: 2 }
+  { t: "¿Cuántos días tiene un año bisiesto?", o: ["364", "365", "366", "367"], c: 2 },
+  { t: "¿Cuál es la capital del Valle del Cauca?", o: ["Palmira", "Cali", "Tuluá", "Buenaventura"], c: 1 },
+  { t: "¿Qué grano es el producto más emblemático del Eje Cafetero?", o: ["Cacao", "Maíz", "Café", "Arroz"], c: 2 },
+  { t: "¿Cuál es la flor nacional de Colombia?", o: ["Rosa", "Orquídea", "Girasol", "Heliconia"], c: 1 },
+  { t: "¿Cuál es el ave nacional de Colombia?", o: ["Cóndor de los Andes", "Guacamaya", "Colibrí", "Tucán"], c: 0 },
+  { t: "¿Cuántos departamentos tiene Colombia (sin contar Bogotá, D. C.)?", o: ["30", "32", "33", "28"], c: 1 },
+  { t: "¿Qué mar baña la costa norte de Colombia?", o: ["Mar Caribe", "Mar Mediterráneo", "Mar Rojo", "Mar del Norte"], c: 0 },
+  { t: "¿Cuál es un ritmo típico de la costa Caribe colombiana?", o: ["Tango", "Cumbia", "Samba", "Flamenco"], c: 1 },
+  { t: "¿Qué instrumento es esencial en el vallenato?", o: ["Acordeón", "Violín", "Trompeta", "Piano"], c: 0 },
+  { t: "¿Qué escritor colombiano ganó el Premio Nobel de Literatura en 1982?", o: ["Gabriel García Márquez", "Álvaro Mutis", "Jorge Isaacs", "William Ospina"], c: 0 },
+  { t: "¿Cuáles son los colores de la bandera de Colombia?", o: ["Amarillo, azul y rojo", "Verde, blanco y rojo", "Amarillo, verde y rojo", "Azul, blanco y rojo"], c: 0 },
+  { t: "¿Cuál es la moneda de Colombia?", o: ["Dólar", "Peso", "Bolívar", "Sol"], c: 1 },
+  { t: "¿Qué día se celebra la Independencia de Colombia?", o: ["20 de julio", "7 de agosto", "12 de octubre", "24 de diciembre"], c: 0 },
+  { t: "¿Con qué deporte se asocia a Egan Bernal?", o: ["Atletismo", "Ciclismo", "Natación", "Tenis"], c: 1 },
+  { t: "¿Cuál es el ingrediente principal de las arepas?", o: ["Trigo", "Maíz", "Arroz", "Yuca"], c: 1 },
+  { t: "¿Qué fruta es la base del guacamole?", o: ["Mango", "Aguacate", "Papaya", "Guayaba"], c: 1 },
+  { t: "¿Cuántos colores tiene el arcoíris?", o: ["5", "6", "7", "8"], c: 2 },
+  { t: "¿Cuál es el planeta más cercano al Sol?", o: ["Venus", "Mercurio", "Marte", "Tierra"], c: 1 },
+  { t: "¿Qué planeta es conocido como el «planeta rojo»?", o: ["Júpiter", "Marte", "Venus", "Saturno"], c: 1 },
+  { t: "¿Cuál es el animal más grande del mundo?", o: ["Elefante africano", "Ballena azul", "Tiburón ballena", "Jirafa"], c: 1 },
+  { t: "¿Cuántos huesos tiene aproximadamente el cuerpo de un adulto?", o: ["106", "206", "306", "406"], c: 1 },
+  { t: "¿Cuál es el hueso más largo del cuerpo humano?", o: ["Húmero", "Fémur", "Tibia", "Peroné"], c: 1 },
+  { t: "¿Qué gas necesitan las plantas para hacer la fotosíntesis?", o: ["Oxígeno", "Nitrógeno", "Dióxido de carbono", "Helio"], c: 2 },
+  { t: "¿Cuál es el símbolo químico del oro?", o: ["Ag", "Au", "Al", "Cu"], c: 1 },
+  { t: "¿Cuál es el país más grande del mundo por superficie?", o: ["China", "Canadá", "Rusia", "Estados Unidos"], c: 2 },
+  { t: "¿En qué continente está Egipto?", o: ["Asia", "África", "Europa", "Oceanía"], c: 1 },
+  { t: "¿Cuál es la capital de Argentina?", o: ["Córdoba", "Rosario", "Buenos Aires", "Mendoza"], c: 2 },
+  { t: "¿Cuál es el idioma con más hablantes nativos del mundo?", o: ["Inglés", "Español", "Chino mandarín", "Hindi"], c: 2 },
+  { t: "¿Cuántos lados tiene un hexágono?", o: ["5", "6", "7", "8"], c: 1 },
+  { t: "¿Cuánto es 7 × 8?", o: ["54", "56", "58", "64"], c: 1 },
+  { t: "¿Quién fue el primer ser humano en pisar la Luna?", o: ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "John Glenn"], c: 2 },
+  { t: "¿Qué animal produce la miel?", o: ["Avispa", "Abeja", "Mariposa", "Hormiga"], c: 1 },
+  { t: "¿Cuál de estos mamíferos puede volar?", o: ["Murciélago", "Pingüino", "Delfín", "Canguro"], c: 0 },
+  { t: "¿Cuántas patas tiene una araña?", o: ["6", "8", "10", "12"], c: 1 },
+  { t: "¿Cuántos jugadores de un equipo están en la cancha en baloncesto?", o: ["4", "5", "6", "7"], c: 1 },
+  { t: "¿En qué torneo de tenis se juega sobre césped en Londres?", o: ["Roland Garros", "US Open", "Wimbledon", "Copa Davis"], c: 2 },
+  { t: "¿Cuántas cuerdas tiene una guitarra estándar?", o: ["4", "5", "6", "7"], c: 2 }
 ];

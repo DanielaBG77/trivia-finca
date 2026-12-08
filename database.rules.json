@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "trivia": { ".read": true, ".write": true },
+    "banco": {
+      ".read":  "auth != null && auth.token.email === 'PEGA_AQUI_TU_CORREO@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'PEGA_AQUI_TU_CORREO@gmail.com' && auth.token.email_verified === true"
+    }
+  }
+}

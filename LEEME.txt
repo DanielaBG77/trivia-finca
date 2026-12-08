@@ -9,7 +9,7 @@ PASO 1 — CREAR LA CONEXIÓN (Firebase, gratis, 5 minutos)
 4. Aparece un bloque con "const firebaseConfig = { ... }". Copia los valores de apiKey, authDomain, databaseURL, projectId y appId y pégalos en el archivo firebase-config.js, en lugar de PEGA_AQUI. Guarda.
    (Si no aparece databaseURL, es porque creaste la base de datos después: crea la app web de nuevo o copia la dirección que aparece arriba en Realtime Database.)
 
-PASO 2 — SUBIR LA CARPETA A GITHUB PAGES
+PASO 2 — SUBIR LA CARPETA A GITHUB PAGES (si ya lo hiciste, salta al paso 3)
 En la terminal de Visual Studio Code, dentro de esta carpeta (trivia-finca), después de crear en github.com un repositorio PÚBLICO y VACÍO llamado trivia-finca:
    git init
    git add .
@@ -23,14 +23,45 @@ DIRECCIONES
 - Tú (anfitriona):  https://danielabg77.github.io/trivia-finca/anfitrion.html
 - Invitados:        https://danielabg77.github.io/trivia-finca/
 
+PASO 3 — ACTIVAR EL ACCESO DE ADMINISTRADOR (solo una vez, para "Mis preguntas")
+1. Firebase > Compilación > Authentication > "Comenzar" > pestaña "Método de acceso" > Google > Habilitar > elige tu correo de soporte > Guardar.
+2. Authentication > pestaña "Configuración" > "Dominios autorizados" > Agregar dominio: danielabg77.github.io
+3. En firebase-config.js escribe tu correo de Google en ADMIN_EMAIL (ej.: var ADMIN_EMAIL = "tucorreo@gmail.com";).
+
+PASO 4 — PROTEGER TUS PREGUNTAS (reglas de la base de datos)
+1. Firebase > Realtime Database > pestaña "Reglas".
+2. Borra lo que haya y pega el contenido de database.rules.json, cambiando PEGA_AQUI_TU_CORREO@gmail.com por tu correo (en las dos líneas). Pulsa "Publicar".
+   Con esto solo tú puedes crear/ver "Mis preguntas", y además el juego deja de caducar a los 30 días del modo de prueba.
+
+PASO 5 — SUBIR LOS CAMBIOS
+En la terminal, dentro de la carpeta trivia-finca:
+   git add .
+   git commit -m "Dos modos, preguntas propias y arreglos"
+   git push
+Espera 1 o 2 minutos y abre la página con Ctrl+Shift+R (o borra la caché del celular) para no ver la versión vieja.
+
 CÓMO SE JUEGA
 1. Abre la dirección del anfitrión. Aparece la dirección para los invitados; mándala por WhatsApp.
 2. Cada invitado la abre, escribe su nombre y espera. Verás cuántos hay conectados.
-3. Toca "Iniciar juego". Cada pregunta dura 15 segundos (se cambia en preguntas.js) y termina antes si todos responden.
-4. Se muestra la respuesta correcta y los 5 primeros. Toca "Siguiente pregunta". Al final salen los ganadores.
+3. Elige el modo:
+   - 🎲 Preguntas aleatorias: sortea de un banco de 46 preguntas (tú eliges cuántas: 5, 10, 15 o 20). No necesitas iniciar sesión.
+   - ✏️ Mis preguntas: juega con las que tú guardaste (puedes mezclar el orden). Necesita entrar como administrador.
+4. Toca "Iniciar juego". Cada pregunta dura 15 segundos (se cambia en preguntas.js) y termina antes si todos responden.
+5. Se muestra la respuesta correcta y los 5 primeros. Toca "Siguiente pregunta". Al final salen los ganadores.
+6. "Nueva partida" te devuelve al inicio sin sacar a los jugadores conectados y pone los puntos en cero.
 
-TUS PREGUNTAS
-Abre preguntas.js y edita o agrega preguntas con el mismo formato. c es el número de la respuesta correcta: 0 = A, 1 = B, 2 = C, 3 = D.
+MIS PREGUNTAS (administrador)
+En la pantalla de inicio toca "Administrar mis preguntas" > "Entrar con Google". Ahí puedes crear, editar y borrar preguntas.
+Quedan guardadas en Firebase (en "banco", aparte de la partida), así que cuando vuelvas a entrar con tu cuenta las vuelves a ver, en cualquier dispositivo.
+
+BANCO DE PREGUNTAS ALEATORIAS
+Está en preguntas.js. Puedes editarlo o agregar más con el mismo formato (c = 0 es A, 1 es B, 2 es C, 3 es D). En el modo aleatorio también se mezcla el orden de las opciones.
+
+SI ALGO FALLA
+- A un jugador le sale en rojo "No se pudo enviar tu respuesta (PERMISSION_DENIED)": las reglas de Firebase están mal o caducaron (paso 4).
+- Al guardar una pregunta sale PERMISSION_DENIED: el correo de las reglas no es el mismo con el que entraste.
+- "Falta autorizar este sitio": paso 3, punto 2.
+- Cambiaste el código y no se nota: recarga forzada (Ctrl+Shift+R).
 
 SEGURIDAD
-El modo de prueba de Firebase deja la base de datos abierta durante 30 días. Para un juego de un día está bien. Cuando termines, puedes borrar el proyecto en Configuración del proyecto > Eliminar proyecto.
+La parte del juego en vivo queda abierta (los invitados no inician sesión), así que no publiques la dirección en redes públicas. Tus preguntas guardadas sí están protegidas con tu cuenta de Google. Cuando termines el evento puedes borrar el proyecto en Configuración del proyecto > Eliminar proyecto.
