@@ -46,7 +46,7 @@ CÓMO SE JUEGA
 3. Elige el modo:
    - 🎲 Preguntas aleatorias: sortea de un banco de 46 preguntas (tú eliges cuántas: 5, 10, 15 o 20). No necesitas iniciar sesión.
    - ✏️ Mis preguntas: juega con las que tú guardaste (puedes mezclar el orden). Necesita entrar como administrador.
-4. Toca "Iniciar juego". Cada pregunta dura 15 segundos (se cambia en preguntas.js) y termina antes si todos responden.
+4. Toca "Iniciar juego". Cada pregunta dura 15 segundos por defecto; en la pantalla de inicio puedes cambiarlos (de 5 a 600) con − / + o escribiendo el número. La pregunta termina antes si todos responden.
 5. Se muestra la respuesta correcta y los 5 primeros. Toca "Siguiente pregunta". Al final salen los ganadores.
 6. "Nueva partida" te devuelve al inicio sin sacar a los jugadores conectados y pone los puntos en cero.
 

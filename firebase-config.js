@@ -9,4 +9,4 @@ var FIREBASE_CONFIG = {
 
 // Tu correo de Google (el administrador). Solo esa cuenta podrá crear/ver "Mis preguntas".
 // Escríbelo igual en las reglas de Firebase (LEEME.txt, paso 4).
-var ADMIN_EMAIL = "blandongarciadaniela67@gmail.com";
+var ADMIN_EMAIL = "";

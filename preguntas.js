@@ -1,7 +1,7 @@
 // BANCO DE PREGUNTAS del modo "aleatorias". Puedes agregar más con el mismo formato.
 // t = pregunta, o = 4 opciones, c = número de la correcta (0=A, 1=B, 2=C, 3=D)
 // (Tus propias preguntas NO van aquí: se crean desde la pantalla "Administrar mis preguntas".)
-var DURACION = 15; // segundos para responder cada pregunta
+var DURACION = 15; // segundos por defecto (en la pantalla de inicio puedes cambiarlos con − / + o escribiendo el número)
 var PREGUNTAS = [
   { t: "¿Cuál es la capital de Colombia?", o: ["Medellín", "Bogotá", "Cali", "Barranquilla"], c: 1 },
   { t: "¿Qué ciudad es conocida como la «Sucursal del Cielo»?", o: ["Cali", "Pereira", "Cartagena", "Cúcuta"], c: 0 },

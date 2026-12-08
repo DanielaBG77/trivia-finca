@@ -2,7 +2,7 @@
 var GRACIA = 1.5;   // segundos extra de espera para respuestas enviadas justo al final
 var sala = { estado: 'lobby' }, jug = {}, resp = {}, refResp = null, cerrando = -1, URLJ = new URL('./', location.href).href;
 var PARTIDA = ld('trivia-partida', []);   // preguntas de la partida en curso (con la correcta; solo viven en este navegador)
-var modo = ld('trivia-modo', 'azar'), nAzar = ld('trivia-n', 10), mezclar = ld('trivia-mezclar', true);
+var segundos = ld('trivia-seg', DURACION), modo = ld('trivia-modo', 'azar'), nAzar = ld('trivia-n', 10), mezclar = ld('trivia-mezclar', true);
 var vista = 'juego', usuario = null, banco = null, bancoErr = '', authErr = '', msgLobby = '', editando = null, escuchandoBanco = false;
 
 /* ---------- utilidades ---------- */
@@ -26,7 +26,7 @@ function esAdmin() {
 /* ---------- el juego ---------- */
 function mostrarPregunta(i, juego) {
   var P = PARTIDA[i];
-  R.child('sala').set({ estado: 'pregunta', q: i, texto: P.t, opciones: P.o, dur: DURACION, total: PARTIDA.length, juego: juego,
+  R.child('sala').set({ estado: 'pregunta', q: i, texto: P.t, opciones: P.o, dur: segundos, total: PARTIDA.length, juego: juego,
     inicio: firebase.database.ServerValue.TIMESTAMP });
 }
 function arrancar(lista) {
@@ -36,7 +36,7 @@ function arrancar(lista) {
   R.update(up).then(function () { mostrarPregunta(0, juego); });
 }
 function iniciar() {
-  msgLobby = '';
+  msgLobby = ''; if ($('seg')) fijarSegundos($('seg').value);
   if (modo === 'azar') { arrancar(barajar(PREGUNTAS).slice(0, Math.min(nAzar, PREGUNTAS.length)).map(barajarOpciones)); return; }
   if (!esAdmin()) { msgLobby = 'Entra como administrador para jugar con tus preguntas.'; render(); return; }
   BANCO.once('value').then(function (s) {
@@ -105,6 +105,10 @@ function tarjeta(clave, titulo, desc) {
   b.onclick = function () { modo = clave; sv('trivia-modo', modo); msgLobby = ''; render(); };
   return b;
 }
+function fijarSegundos(v) {   // entero entre 5 y 600
+  v = Math.round(+v); if (!v || v < 5) v = 5; if (v > 600) v = 600;
+  segundos = v; sv('trivia-seg', v); var e = $('seg'); if (e) e.value = v;
+}
 function actualizarLobby() {
   var n = activos(jug).length, e = $('nj'), b = $('ini');
   if (e) e.textContent = '' + n;
@@ -119,6 +123,13 @@ function renderLobby(a) {
   caja.appendChild(tarjeta('azar', '🎲 Preguntas aleatorias', 'Sorteo del banco de ' + PREGUNTAS.length + ' preguntas'));
   caja.appendChild(tarjeta('propias', '✏️ Mis preguntas', 'Las que yo creé y guardé'));
   a.appendChild(caja);
+  var tiempo = h('div', 'tiempo'); tiempo.appendChild(h('span', null, '⏱ Segundos para responder:'));
+  var seg = h('input'); seg.id = 'seg'; seg.type = 'number'; seg.min = 5; seg.max = 600; seg.value = segundos;
+  seg.onchange = function () { fijarSegundos(seg.value); };
+  tiempo.appendChild(boton('−', function () { fijarSegundos(segundos - 5); }, 'sec'));
+  tiempo.appendChild(seg);
+  tiempo.appendChild(boton('+', function () { fijarSegundos(segundos + 5); }, 'sec'));
+  a.appendChild(tiempo);
   var ops = h('div', 'ops');
   if (modo === 'azar') {
     var lab = h('label', null, 'Cantidad de preguntas: '), sel = h('select');
@@ -239,12 +250,12 @@ function pintarForm() {
   if (editando !== 'nueva') (banco || []).forEach(function (p) { if (p.id === editando) base = p; });
   var card = h('div', 'card');
   card.appendChild(h('div', 'mt', editando === 'nueva' ? 'Nueva pregunta' : 'Editar pregunta'));
-  var t = h('textarea'); t.id = 'f-t'; t.rows = 2; t.maxLength = 200; t.placeholder = 'Escribe la pregunta'; t.value = base.t; card.appendChild(t);
+  var t = h('textarea'); t.id = 'f-t'; t.rows = 3; t.placeholder = 'Escribe la pregunta'; t.value = base.t; card.appendChild(t);
   card.appendChild(h('p', 'mut', 'Escribe las 4 opciones y marca con el círculo la correcta:'));
   for (var i = 0; i < 4; i++) {
-    var fila = h('label', 'opt'), r = h('input'), inp = h('input');
+    var fila = h('label', 'opt'), r = h('input'), inp = h('textarea');
     r.type = 'radio'; r.name = 'f-c'; r.value = i; r.checked = base.c === i;
-    inp.id = 'f-o' + i; inp.maxLength = 60; inp.placeholder = 'Opción ' + 'ABCD'[i]; inp.value = base.o[i];
+    inp.id = 'f-o' + i; inp.rows = 2; inp.placeholder = 'Opción ' + 'ABCD'[i]; inp.value = base.o[i];
     fila.appendChild(r); fila.appendChild(inp); card.appendChild(fila);
   }
   var m = h('p', 'err', ''); m.id = 'f-msg'; card.appendChild(m);

@@ -41,3 +41,10 @@ textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px soli
 .fila{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .card .fila{justify-content:flex-start}
 .err{color:#d32f2f;font-weight:700}
+
+.tiempo{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0;font-weight:700}
+.tiempo input{width:90px;font-size:20px;padding:8px}
+.tiempo button{padding:8px 16px}
+.q,.opts button,.opts div{overflow-wrap:anywhere;white-space:normal}
+textarea{resize:vertical}
+.opt textarea{flex:1}
